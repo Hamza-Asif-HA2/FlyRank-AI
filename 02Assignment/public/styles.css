@@ -1,0 +1,303 @@
+:root {
+  --page: #e7ddc6;      /* kraft paper behind the card */
+  --card: #faf6ec;      /* lighter paper the card is printed on */
+  --ink: #23281f;       /* near-black, warm charcoal-green */
+  --ink-soft: #62695a;  /* secondary ink */
+  --line: #cabf9c;      /* dashed rule / borders */
+  --line-faint: #ddd4b8;
+  --moss: #3f6c4e;      /* done / affirmative accent */
+  --moss-ink: #f4f8f2;
+  --rust: #b0451f;      /* delete / danger accent */
+  --gold: #b8862f;      /* focus / active accent */
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Work Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px 32px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--card);
+  padding: 34px 30px 24px;
+  box-shadow: 0 18px 40px -18px rgba(35, 40, 31, 0.35);
+}
+
+/* Signature: torn-receipt zigzag edges */
+.edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, var(--page) 50%),
+    linear-gradient(45deg, var(--page) 50%, transparent 50%);
+  background-position: top left;
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+}
+.edge--top {
+  top: -13px;
+  transform: scaleY(-1);
+}
+.edge--bottom {
+  bottom: -13px;
+}
+
+.card__header {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.card__header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: -0.01em;
+}
+
+.rule {
+  border: none;
+  border-top: 1.5px dashed var(--line);
+  margin: 18px 0;
+}
+.rule--faint {
+  border-top-color: var(--line-faint);
+  margin: 12px 0;
+}
+
+.ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-height: 8px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  animation: settle 0.22s ease both;
+}
+
+@keyframes settle {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task.is-leaving {
+  animation: leave 0.16s ease forwards;
+}
+@keyframes leave {
+  to { opacity: 0; transform: translateX(6px); }
+}
+
+.task__check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--ink-soft);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.task__check:hover {
+  border-color: var(--moss);
+}
+.task__check svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.task.is-done .task__check {
+  background: var(--moss);
+  border-color: var(--moss);
+}
+.task.is-done .task__check svg {
+  opacity: 1;
+  transform: scale(1);
+  stroke: var(--moss-ink);
+}
+
+.task__title {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+.task.is-done .task__title {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+
+.task__id {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--line);
+}
+
+.task__delete {
+  flex: none;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 2px;
+  opacity: 0.45;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.task__delete:hover {
+  opacity: 1;
+  color: var(--rust);
+}
+
+.empty {
+  margin: 6px 0 2px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.add-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.add-row__mark {
+  flex: none;
+  font-family: var(--font-mono);
+  color: var(--line);
+  font-size: 15px;
+}
+.add-row__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-bottom: 1.5px solid var(--line);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+  padding: 4px 2px;
+}
+.add-row__input::placeholder {
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+.add-row__input:focus {
+  outline: none;
+  border-bottom-color: var(--gold);
+}
+.add-row__btn {
+  flex: none;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.add-row__btn:hover {
+  background: var(--moss);
+  border-color: var(--moss);
+}
+.add-row__btn:focus-visible,
+.add-row__input:focus-visible,
+.task__check:focus-visible,
+.task__delete:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.error {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--rust);
+}
+
+.card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.page-note {
+  margin-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.page-note code {
+  background: rgba(35, 40, 31, 0.08);
+  padding: 1px 5px;
+}
+
+@media (max-width: 420px) {
+  .card {
+    padding: 28px 20px 20px;
+  }
+  .card__header h1 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task,
+  .task.is-leaving {
+    animation: none !important;
+  }
+}
