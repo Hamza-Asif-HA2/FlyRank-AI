@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Items</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="backdrop backdrop--one" aria-hidden="true"></div>
+  <div class="backdrop backdrop--two" aria-hidden="true"></div>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">minimal inventory console</p>
+        <h1>Atlas Items</h1>
+        <p class="lede">A tactile interface for browsing, adding, editing, and removing items from the Express API.</p>
+      </div>
+
+      <div class="hero__stats">
+        <article class="stat-card">
+          <span class="stat-card__label">Total</span>
+          <strong id="total-count">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-card__label">Visible</span>
+          <strong id="visible-count">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-card__label">Latest</span>
+          <strong id="latest-name">—</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel panel--controls">
+      <label class="field field--search">
+        <span>Search</span>
+        <input id="search-input" type="search" placeholder="Name or description" autocomplete="off" />
+      </label>
+
+      <div class="quick-filters" aria-label="Quick filters">
+        <button type="button" class="chip is-active" data-filter="">All</button>
+        <button type="button" class="chip" data-filter="Item">Items</button>
+        <button type="button" class="chip" data-filter="First">First</button>
+        <button type="button" class="chip" data-filter="Second">Second</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <section class="panel panel--form">
+        <div class="panel__heading">
+          <p class="eyebrow">item editor</p>
+          <h2 id="form-title">Add a new item</h2>
+        </div>
+
+        <form id="item-form" novalidate>
+          <input type="hidden" id="item-id" />
+
+          <label class="field">
+            <span>Name</span>
+            <input id="name-input" type="text" maxlength="120" placeholder="Astral Notebook" required />
+          </label>
+
+          <label class="field">
+            <span>Description</span>
+            <textarea id="description-input" rows="5" maxlength="300" placeholder="Short, vivid description of the item"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="button button--primary" id="submit-btn">Create item</button>
+            <button type="button" class="button button--ghost" id="cancel-btn" hidden>Cancel edit</button>
+          </div>
+
+          <p class="form-note" id="form-note">Items are stored in memory for this server session.</p>
+          <p class="form-error" id="form-error" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel panel--list">
+        <div class="panel__heading panel__heading--row">
+          <div>
+            <p class="eyebrow">catalog</p>
+            <h2>Inventory</h2>
+          </div>
+          <span class="panel__hint" id="status-label">Loading…</span>
+        </div>
+
+        <div class="cards" id="items-grid" aria-live="polite"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>No items match the current view.</h3>
+          <p>Try a different search or create a new item to populate the catalog.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
