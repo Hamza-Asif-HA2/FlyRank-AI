@@ -19,9 +19,9 @@ app.get('/api/hello', (req, res) => {
   res.json({ message: 'Hello, world!', timestamp: new Date().toISOString() });
 });
 
-app.get('/api/items', (req, res) => {
-  res.json(items);
-});
+// app.get('/api/items', (req, res) => {
+//   res.json(items);
+// });
 
 app.get('/api/items/:id', (req, res) => {
   const item = items.find((i) => i.id === Number(req.params.id));
